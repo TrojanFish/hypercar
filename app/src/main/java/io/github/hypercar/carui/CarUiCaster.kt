@@ -1253,7 +1253,7 @@ object CarUiCaster {
         val receiver = CarReceiverUi.state.value
         if (!running || (receiver.allowsFocusTransfer && receiver.phoneFocus == false)) return
         val target = if (MapController.mapActive) {
-            if (key == CarConsoleKey.BACK) {
+            if (key == CarConsoleKey.BACK || key == CarConsoleKey.HOME) {
                 MapController.requestExit()
                 return
             }
@@ -1261,7 +1261,7 @@ object CarUiCaster {
             if (MapController.overlayKey(key) || CarReceiverUi.state.value.limits.blockMapApp) return
             MapController.fullscreenDisplayId
         } else {
-            if (key == CarConsoleKey.BACK && MapController.cancelPendingFullscreen()) return
+            if ((key == CarConsoleKey.BACK || key == CarConsoleKey.HOME) && MapController.cancelPendingFullscreen()) return
             privateHome?.let { home ->
                 val expectedId = displayId
                 val expectedPage = MapController.touchPageStamp()

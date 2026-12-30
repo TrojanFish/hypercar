@@ -1,7 +1,7 @@
 {
-  "version": 22,
+  "version": 23,
   "_schema": 13,
-  "updated": "2026-12-28",
+  "updated": "2026-12-30",
   "_comment": "HyperCar 车机档案下发文件。新增车型改这里 + push 即可，App 端「从 GitHub 更新车型列表」后立即出现。字段含义见 docs/HEADUNIT-PROFILES.md；除 id/label 外都可省略（省略 = 用同 id 内置档案的值）。覆盖内置档案须达到各自要求的 schema：MGU 为12，ID6 为11，奔驰为10，ID9 为9，其余内置档案为8（旧缓存不能把内置修复顶回去）。",
   "profiles": [
     {
@@ -88,6 +88,33 @@
       ],
       "touchDisplay": null,
       "pairingHint": "先在车机确认 Apple CarPlay 授权，等待车机发起连接。"
+    },
+    {
+      "id": "bmw_cic",
+      "category": "car",
+      "brandId": "bmw",
+      "brandName": "宝马 BMW",
+      "platformName": "CIC HIGH",
+      "aliases": ["CIC", "bmw-cic-carplay", "E90", "E60", "E70", "F10", "F25", "F30"],
+      "label": "BMW CIC HIGH",
+      "model": "CIC HIGH (609)",
+      "notes": "针对 BMW CIC HIGH（bmw-cic-carplay）无线 CarPlay 插件优化：走通用激活流程并优先 mDNS/7000 端口与出站 BT-C iAP2。",
+      "verified": true,
+      "validatesDeviceId": false,
+      "sendCarPlayAvailability": true,
+      "openEaSessions": true,
+      "sendTransportIdentifier": true,
+      "replyPowerUpdates": true,
+      "dropProfilesBeforeIap2": true,
+      "allowOutboundIap2": true,
+      "abortWhenCarPlayWindowClosed": false,
+      "preferMdnsAirplay": true,
+      "requireAirplayActivation": false,
+      "useScreenResourceLifecycle": false,
+      "fallbackAirplayPorts": [
+        7000
+      ],
+      "pairingHint": "请确认 CIC 已安装无线 CarPlay 插件（RTL8821CU + MFi），先在系统蓝牙配对车机后点击连接；支持全屏 1280x480 与分屏 840x480。"
     },
     {
       "id": "generic",

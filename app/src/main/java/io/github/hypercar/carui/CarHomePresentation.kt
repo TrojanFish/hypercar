@@ -73,7 +73,7 @@ internal class CarHomePresentation private constructor(context: Context, private
 
     override fun dispatchConsoleKey(key: CarConsoleKey) {
         if (!active) return
-        if (key == CarConsoleKey.BACK) owners.onBackPressedDispatcher.onBackPressed()
+        if (key == CarConsoleKey.BACK || key == CarConsoleKey.HOME) owners.onBackPressedDispatcher.onBackPressed()
         else home?.dispatchConsoleKey(key)
     }
 

@@ -2042,7 +2042,7 @@ mod tests {
         let mut local_keys = Vec::new();
         for (key, wire_code) in [
             (0x30001, 14), (0x30002, 20), (0x30003, 21), (0x30004, 22),
-            (0x30005, 23), (0x30006, 24), (0x30007, 7), (0x30008, 6),
+            (0x30005, 23), (0x30006, 24), (0x30007, 7), (0x30008, 6), (0x30009, 1),
         ] {
             assert_eq!(crate::voice_key::event(key), None);
             crate::engine::route_display_key(None, key, |k| local_keys.push(k.usage));

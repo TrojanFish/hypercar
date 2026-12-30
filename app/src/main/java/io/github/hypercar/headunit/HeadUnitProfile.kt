@@ -702,9 +702,37 @@ object HeadUnitProfiles {
         ),
     )
 
+    /** BMW CIC HIGH (bmw-cic-carplay): verified on-car with 1280x480 / 840x480 H.264 @ 25fps and outbound BT-C iAP2. */
+    val BMW_CIC = HeadUnitProfile(
+        id = "bmw_cic",
+        label = "BMW CIC HIGH",
+        model = "CIC HIGH (609)",
+        listing = HeadUnitListing(
+            brandId = "bmw",
+            brandName = "宝马 BMW",
+            platformName = "CIC HIGH",
+            aliases = listOf("CIC", "bmw-cic-carplay", "E90", "E60", "E70", "F10", "F25", "F30"),
+        ),
+        notes = "针对 BMW CIC HIGH（bmw-cic-carplay）无线 CarPlay 插件优化：走通用激活流程并优先 mDNS/7000 端口与出站 BT-C iAP2。",
+        verified = true,
+        validatesDeviceId = false,
+        sendCarPlayAvailability = true,
+        openEaSessions = true,
+        sendTransportIdentifier = true,
+        replyPowerUpdates = true,
+        dropProfilesBeforeIap2 = true,
+        allowOutboundIap2 = true,
+        abortWhenCarPlayWindowClosed = false,
+        preferMdnsAirplay = true,
+        requireAirplayActivation = false,
+        useScreenResourceLifecycle = false,
+        fallbackAirplayPorts = listOf(7000),
+        pairingHint = "请确认 CIC 已安装无线 CarPlay 插件（RTL8821CU + MFi），先在系统蓝牙配对车机后点击连接；支持全屏 1280x480 与分屏 840x480。",
+    )
+
     /** 内置档案（出厂就有的，断网也一定在）。宝马排第一：它是默认档案。 */
     val builtin: List<HeadUnitProfile> =
-        listOf(BMW_ID85, BMW_ID6, BMW_ID9, GENERIC, WIRELESS_BOX, ZHIDUOJING_AIBOX, MOTORCYCLE, WINPLAY, AUDI_MHI2Q, AUDI_MIB3, AUDI_HCP3, VOLKSWAGEN,
+        listOf(BMW_ID85, BMW_ID6, BMW_ID9, BMW_CIC, GENERIC, WIRELESS_BOX, ZHIDUOJING_AIBOX, MOTORCYCLE, WINPLAY, AUDI_MHI2Q, AUDI_MIB3, AUDI_HCP3, VOLKSWAGEN,
             CITROEN, CITROEN_VISTEON, MERCEDES_MBUX, TOYOTA_WILDLANDER, LINCOLN, LINCOLN_ZEPHYR_INBOUND, HONDA_HFT1,
             HYUNDAI_CCNC, GM_CADILLAC, CHERY_H3, LANTONDA_T113)
 

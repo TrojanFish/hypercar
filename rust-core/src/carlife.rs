@@ -1345,6 +1345,7 @@ impl CarLifeHub {
         use crate::consumer_hid::*;
         // CarLife CommonParams.KEYCODE_* on the phone's CTRL channel.
         let code = match key {
+            CONSOLE_HOME => 1,
             CONSOLE_BACK => 14,
             CONSOLE_SELECT => 20,
             CONSOLE_LEFT => 21,

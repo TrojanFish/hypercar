@@ -190,6 +190,7 @@ pub const CONSOLE_UP: u32 = 0x30005;
 pub const CONSOLE_DOWN: u32 = 0x30006;
 pub const CONSOLE_PREV: u32 = 0x30007;
 pub const CONSOLE_NEXT: u32 = 0x30008;
+pub const CONSOLE_HOME: u32 = 0x30009;
 
 // Keep the Telephony page: its digit usages overlap Consumer media keys.
 pub const PHONE_HOOK: u32 = 0x000b_0020;
@@ -502,6 +503,34 @@ mod tests {
             assert_eq!(hid.report(Some(&id), bad), Some(vec![]));
             assert_eq!(hid.report(Some(&id), &[0,10,0,170,0]), Some(vec![]));
         }
+    }
+    #[test]
+    fn bmw_cic_knob_decodes_home_back_select_axes_and_wheel() {
+        // Exact 70-byte BMW CIC HIGH (bmw-cic-carplay) KNOB_DESCRIPTOR:
+        // Select (bit 0), AC Home 0x0c0223 (bit 1), AC Back 0x0c0224 (bit 2), 5 pad bits, X, Y, wheel.
+        const CIC_KNOB: &[u8] = &[
+            0x05,0x01,0x09,0x08,0xA1,0x01,
+            0x05,0x09,0x09,0x01,0x15,0x00,0x25,0x01,0x75,0x01,0x95,0x01,0x81,0x02,
+            0x05,0x0C,0x0A,0x23,0x02,0x0A,0x24,0x02,0x95,0x02,0x81,0x02,
+            0x95,0x05,0x81,0x01,
+            0x05,0x01,0x09,0x01,0xA1,0x00,
+            0x09,0x30,0x09,0x31,0x15,0x81,0x25,0x7F,0x75,0x08,0x95,0x02,0x81,0x02,
+            0xC0,
+            0x09,0x38,0x15,0x81,0x25,0x7F,0x75,0x08,0x95,0x01,0x81,0x06,
+            0xC0,
+        ];
+        let mut d = Device::parse(CIC_KNOB).unwrap();
+        assert_eq!(d.report(&[0x01, 0, 0, 0]), vec![CONSOLE_SELECT]);
+        assert!(d.report(&[0x00, 0, 0, 0]).is_empty());
+        assert_eq!(d.report(&[0x02, 0, 0, 0]), vec![CONSOLE_HOME]);
+        assert!(d.report(&[0x02, 0, 0, 0]).is_empty());
+        assert!(d.report(&[0x00, 0, 0, 0]).is_empty());
+        assert_eq!(d.report(&[0x04, 0, 0, 0]), vec![CONSOLE_BACK]);
+        assert!(d.report(&[0x00, 0, 0, 0]).is_empty());
+        assert_eq!(d.report(&[0x00, 0, 0, 0x01]), vec![CONSOLE_NEXT]);
+        assert_eq!(d.report(&[0x00, 0, 0, 0xff]), vec![CONSOLE_PREV]);
+        assert_eq!(d.report(&[0x00, 0x81, 0, 0]), vec![CONSOLE_LEFT]);
+        assert_eq!(d.report(&[0x00, 0, 0x7f, 0]), vec![CONSOLE_DOWN]);
     }
     #[test]
     fn bmw_absolute_buttons_and_axes_emit_once_until_release_or_reversal() {
@@ -946,7 +975,7 @@ impl Device {
                         report.telephony |= application >> 16 == 0x0b || usages.iter().any(|usage| usage >> 16 == 0x0b);
                         report.console |= controller;
                         report.other_input |= usages.is_empty() || !usages.iter().all(|&usage|
-                            is_phone_key(usage) || usage == 0xb0000 || usage == 0xc0224 ||
+                            is_phone_key(usage) || usage == 0xb0000 || usage == 0xc0223 || usage == 0xc0224 ||
                             (usage >> 16 == 0x0c && supported(usage & 0xffff)) ||
                             (controller && (usage >> 16 == 0x09 || matches!(usage, 0x10030 | 0x10031 | 0x10038))));
                     }
@@ -1068,6 +1097,8 @@ impl Device {
                     down.insert(u & 0xffff);
                 } else if is_phone_key(u) {
                     down.insert(u);
+                } else if u == 0xc0223 {
+                    down.insert(CONSOLE_HOME);
                 } else if u == 0xc0224 {
                     down.insert(CONSOLE_BACK);
                 } else if f.controller && f.variable {
