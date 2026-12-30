@@ -95,6 +95,8 @@ private val catalogStrings: Map<String, Int> by lazy {
             BMW_ID9.model to R.string.profile_bmw_id9_model,
             BMW_ID9.notes to R.string.profile_bmw_id9_notes,
             BMW_ID9.pairingHint!! to R.string.profile_bmw_id9_pairing_hint,
+            BMW_CIC.notes to R.string.profile_bmw_cic_notes,
+            BMW_CIC.pairingHint!! to R.string.profile_bmw_cic_pairing_hint,
             WIRELESS_BOX.label to R.string.profile_wireless_box_label,
             WIRELESS_BOX.model to R.string.profile_wireless_box_model,
             WIRELESS_BOX.notes to R.string.profile_wireless_box_notes,

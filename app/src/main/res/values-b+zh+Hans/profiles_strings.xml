@@ -47,6 +47,8 @@
     <string name="profile_wireless_box_label">无线 CarPlay Box</string>
     <string name="profile_wireless_box_model">无线转接盒</string>
     <string name="profile_wireless_box_notes">适配路先行 SmartBox（Angle）、masnuo CarPlayBox、Magic-Car-Link-1.00（JYBOX-60）等无线转接盒。使用 H.264 和实时音频，按盒子上报的屏幕尺寸适配。</string>
+    <string name="profile_bmw_cic_notes">针对 BMW CIC HIGH（bmw-cic-carplay）无线 CarPlay 插件优化：走通用激活流程并优先 mDNS/7000 端口与出站 BT-C iAP2。</string>
+    <string name="profile_bmw_cic_pairing_hint">请确认 CIC 已安装无线 CarPlay 插件（RTL8821CU + MFi），先在系统蓝牙配对车机后点击连接；支持全屏 1280x480 与分屏 840x480。</string>
     <string name="profile_zhiduojing_aibox_label">智多鲸 AIBox</string>
     <string name="profile_zhiduojing_aibox_model">第四代无线转接盒</string>
     <string name="profile_zhiduojing_aibox_notes">适用于智多鲸第四代无线转接盒。先建立视频连接，盒子归还主屏后再发送画面。其它盒子请优先使用通用无线转接盒档案。</string>

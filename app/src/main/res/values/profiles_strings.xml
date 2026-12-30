@@ -47,6 +47,8 @@
     <string name="profile_wireless_box_label">Wireless CarPlay Box</string>
     <string name="profile_wireless_box_model">Wireless adapter</string>
     <string name="profile_wireless_box_notes">For adapters including Luxianxing SmartBox (Angle), masnuo CarPlayBox and Magic-Car-Link-1.00 (JYBOX-60). Uses H.264, real-time audio and the reported display size.</string>
+    <string name="profile_bmw_cic_notes">Tuned for BMW CIC HIGH (bmw-cic-carplay) wireless CarPlay plugin: uses the generic activation sequence with mDNS/port 7000 and outbound BT-C iAP2.</string>
+    <string name="profile_bmw_cic_pairing_hint">Ensure CIC has the wireless CarPlay plugin (RTL8821CU + MFi), pair in system Bluetooth first, then connect; supports 1280x480 fullscreen and 840x480 split screen.</string>
     <string name="profile_zhiduojing_aibox_label">ZhiduoJing AIBox</string>
     <string name="profile_zhiduojing_aibox_model">Fourth-generation wireless adapter</string>
     <string name="profile_zhiduojing_aibox_notes">For the fourth-generation ZhiduoJing adapter. Opens the video connection first and waits for the adapter to release the screen before sending video. For other adapters, try Wireless CarPlay Box first.</string>

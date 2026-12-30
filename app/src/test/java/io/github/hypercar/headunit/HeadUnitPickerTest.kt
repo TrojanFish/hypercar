@@ -173,7 +173,7 @@ class HeadUnitPickerTest {
 
     @Test fun groupsByBrandAndKeepsSpecialCategoriesSeparate() {
         val groups = HeadUnitPicker.groups(HeadUnitProfiles.builtin).associateBy { it.label }
-        assertEquals(setOf("bmw_id85", "bmw_id6", "bmw_id9"),
+        assertEquals(setOf("bmw_id85", "bmw_id6", "bmw_id9", "bmw_cic"),
             groups.getValue("宝马 BMW").profiles.map { it.id }.toSet())
         assertEquals(listOf(HeadUnitProfiles.MOTORCYCLE), groups.getValue("摩托车").profiles)
         assertEquals(listOf(HeadUnitProfiles.GENERIC, HeadUnitProfiles.WIRELESS_BOX, HeadUnitProfiles.ZHIDUOJING_AIBOX),
